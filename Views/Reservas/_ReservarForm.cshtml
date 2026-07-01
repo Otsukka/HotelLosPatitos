@@ -1,0 +1,107 @@
+@model HotelLosPatitos.ViewModels.ReservacionFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="card bg-light mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Habitación Seleccionada</h5>
+        <div class="row">
+            <div class="col-md-3">
+                <strong>Código:</strong> @Model.Habitacion.CodigoDeHabitacion
+            </div>
+            <div class="col-md-3">
+                <strong>Nombre:</strong> @Model.Habitacion.NombreDeHabitacion
+            </div>
+            <div class="col-md-3">
+                <strong>Tipo:</strong> @TipoHabitacionHelper.ObtenerNombre(Model.Habitacion.TipoDeHabitacion)
+            </div>
+            <div class="col-md-3">
+                <strong>Costo/Noche:</strong> @Model.Habitacion.CostoDeReserva.ToString("C")
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="NombreDeLaPersona" class="form-label"></label>
+        <input asp-for="NombreDeLaPersona" class="form-control" maxlength="150" id="nombreInput" />
+        <span asp-validation-for="NombreDeLaPersona" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Identificacion" class="form-label"></label>
+        <input asp-for="Identificacion" class="form-control" maxlength="11" placeholder="#-####-####" id="identificacionInput" />
+        <span asp-validation-for="Identificacion" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Telefono" class="form-label"></label>
+        <input asp-for="Telefono" class="form-control" maxlength="20" id="telefonoInput" inputmode="numeric" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Correo" class="form-label"></label>
+        <input asp-for="Correo" class="form-control" type="email" maxlength="50" />
+        <span asp-validation-for="Correo" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="FechaNacimiento" class="form-label"></label>
+        <input asp-for="FechaNacimiento" class="form-control" type="date" max="@DateTime.Today.AddYears(-18).ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Direccion" class="form-label"></label>
+        <input asp-for="Direccion" class="form-control" maxlength="200" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FechaInicioReserva" class="form-label"></label>
+        <input asp-for="FechaInicioReserva" class="form-control" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" id="fechaInicio" />
+        <span asp-validation-for="FechaInicioReserva" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="FechaFinReserva" class="form-label"></label>
+        <input asp-for="FechaFinReserva" class="form-control" type="date" min="@DateTime.Today.AddDays(1).ToString("yyyy-MM-dd")" id="fechaFin" />
+        <span asp-validation-for="FechaFinReserva" class="text-danger"></span>
+    </div>
+</div>
+
+<script>
+    // Nombre: bloquear dígitos
+    document.getElementById('nombreInput').addEventListener('input', function () {
+        this.value = this.value.replace(/[0-9]/g, '');
+    });
+
+    // Teléfono: solo números
+    document.getElementById('telefonoInput').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '');
+    });
+
+    // Fecha fin: mínimo siempre un día después del inicio
+    const fechaInicio = document.getElementById('fechaInicio');
+    const fechaFin = document.getElementById('fechaFin');
+
+    fechaInicio.addEventListener('change', function () {
+        if (!this.value) return;
+        const minFin = new Date(this.value);
+        minFin.setDate(minFin.getDate() + 1);
+        const minFinStr = minFin.toISOString().split('T')[0];
+        fechaFin.min = minFinStr;
+        if (fechaFin.value && fechaFin.value <= this.value) {
+            fechaFin.value = minFinStr;
+        }
+    });
+
+    // Identificación: auto-formato #-####-####
+    document.getElementById('identificacionInput').addEventListener('input', function () {
+        let digits = this.value.replace(/\D/g, '').slice(0, 9);
+        let formatted = '';
+        if (digits.length <= 1) {
+            formatted = digits;
+        } else if (digits.length <= 5) {
+            formatted = digits[0] + '-' + digits.slice(1);
+        } else {
+            formatted = digits[0] + '-' + digits.slice(1, 5) + '-' + digits.slice(5);
+        }
+        this.value = formatted;
+    });
+</script>

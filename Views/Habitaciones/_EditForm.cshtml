@@ -1,0 +1,68 @@
+@model HotelLosPatitos.ViewModels.HabitacionEditViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row g-3 mb-3">
+    <div class="col-md-4">
+        <label class="form-label text-muted">Código de Habitación</label>
+        <input class="form-control" value="@Model.CodigoDeHabitacion" disabled />
+    </div>
+    <div class="col-md-8">
+        <label class="form-label text-muted">Nombre de Habitación</label>
+        <input class="form-control" value="@Model.NombreDeHabitacion" disabled />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label text-muted">Baños</label>
+        <input class="form-control" value="@Model.CantidadDeBanos" disabled />
+    </div>
+    <div class="col-md-4">
+        <label class="form-label text-muted">Ubicación</label>
+        <input class="form-control" value="@Model.Ubicacion" disabled />
+    </div>
+</div>
+
+<hr />
+<p class="text-muted"><small><i class="bi bi-info-circle"></i> Los campos anteriores no son editables.</small></p>
+
+<div class="row g-3 mt-1">
+    <div class="col-md-4">
+        <label asp-for="CantidadDeHuespedesPermitidos" class="form-label"></label>
+        <input asp-for="CantidadDeHuespedesPermitidos" class="form-control" type="number" min="1" oninvalid="this.setCustomValidity('Debe ser al menos 1.')" oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="CantidadDeHuespedesPermitidos" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="CantidadDeCamas" class="form-label"></label>
+        <input asp-for="CantidadDeCamas" class="form-control" type="number" min="1" oninvalid="this.setCustomValidity('Debe ser al menos 1.')" oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="CantidadDeCamas" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="TipoDeHabitacion" class="form-label"></label>
+        <select asp-for="TipoDeHabitacion" asp-items="Model.TiposDeHabitacion" class="form-select">
+            <option value="">Seleccione un tipo</option>
+        </select>
+        <span asp-validation-for="TipoDeHabitacion" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="EncargadoDeLimpieza" class="form-label"></label>
+        <input asp-for="EncargadoDeLimpieza" class="form-control" maxlength="100" />
+        <span asp-validation-for="EncargadoDeLimpieza" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CostoDeLimpieza" class="form-label"></label>
+        <input asp-for="CostoDeLimpieza" class="form-control" type="number" step="0.01" min="0.01" oninvalid="this.setCustomValidity('Debe ser mayor a 0.')" oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="CostoDeLimpieza" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="CostoDeReserva" class="form-label"></label>
+        <input asp-for="CostoDeReserva" class="form-control" type="number" step="0.01" min="0.01" oninvalid="this.setCustomValidity('Debe ser mayor a 0.')" oninput="this.setCustomValidity('')" />
+        <span asp-validation-for="CostoDeReserva" class="text-danger"></span>
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check mb-2">
+            <input asp-for="Estado" class="form-check-input" />
+            <label asp-for="Estado" class="form-check-label">Activo</label>
+        </div>
+    </div>
+</div>

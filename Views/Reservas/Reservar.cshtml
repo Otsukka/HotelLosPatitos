@@ -1,0 +1,25 @@
+@model HotelLosPatitos.ViewModels.ReservacionFormViewModel
+@{
+    ViewData["Title"] = "Realizar Reservación";
+}
+
+<h2>Realizar Reservación</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-10">
+        <form asp-action="Reservar" asp-route-id="@Model.Habitacion.Id" method="post">
+            <partial name="_ReservarForm" model="Model" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-calendar-check"></i> Confirmar Reservación
+                </button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

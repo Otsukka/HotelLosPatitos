@@ -1,0 +1,25 @@
+@model HotelLosPatitos.ViewModels.HabitacionEditViewModel
+@{
+    ViewData["Title"] = "Editar Habitación";
+}
+
+<h2>Editar Habitación</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-10">
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <partial name="_EditForm" model="Model" />
+            <div class="mt-4">
+                <button type="submit" class="btn btn-warning">
+                    <i class="bi bi-floppy"></i> Guardar Cambios
+                </button>
+                <a asp-action="Index" class="btn btn-secondary ms-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

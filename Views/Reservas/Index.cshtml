@@ -1,0 +1,68 @@
+@model List<HotelLosPatitos.Models.Habitacion>
+@{
+    ViewData["Title"] = "Reservaciones";
+}
+
+<h2>Hotel Los Patitos &mdash; Habitaciones Disponibles</h2>
+
+<div class="card mb-4 border-primary">
+    <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-search"></i> Buscar Reservación</h5>
+        <form asp-action="Buscar" method="get" class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label for="id" class="form-label">Número de Reservación</label>
+                <input type="number" name="id" id="id" class="form-control" placeholder="Ej: 1" min="1" />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Buscar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<hr />
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No hay habitaciones disponibles en este momento.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre</th>
+                    <th>Huéspedes</th>
+                    <th>Camas</th>
+                    <th>Baños</th>
+                    <th>Ubicación</th>
+                    <th>Costo por Noche</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var h in Model)
+                {
+                    <tr>
+                        <td>@h.NombreDeHabitacion</td>
+                        <td class="text-center">@h.CantidadDeHuespedesPermitidos</td>
+                        <td class="text-center">@h.CantidadDeCamas</td>
+                        <td class="text-center">@h.CantidadDeBanos</td>
+                        <td>@h.Ubicacion</td>
+                        <td>@h.CostoDeReserva.ToString("C")</td>
+                        <td>@TipoHabitacionHelper.ObtenerNombre(h.TipoDeHabitacion)</td>
+                        <td>
+                            <a asp-action="Reservar" asp-route-id="@h.Id" class="btn btn-sm btn-success">
+                                <i class="bi bi-calendar-plus"></i> Reservar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
